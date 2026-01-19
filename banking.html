@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Banking UI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        .box {
+            width: 300px;
+            background-color: white;
+            padding: 20px;
+            margin: 100px auto;
+            text-align: center;
+            border: 1px solid black;
+        }
+
+        input {
+            width: 90%;
+            padding: 5px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 45%;
+            padding: 5px;
+            margin: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .box {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Bank Account</h2>
+
+        <p>Balance: ₹ <span id="balance">1000</span></p>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <br>
+
+        <button onclick="deposit()">Deposit</button>
+        <button onclick="withdraw()">Withdraw</button>
+
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        var balance = 1000;
+
+        function deposit() {
+            var amt = document.getElementById("amount").value;
+
+            if (amt == "" || amt <= 0) {
+                document.getElementById("msg").innerText = "Enter valid amount";
+                return;
+            }
+
+            balance = balance + Number(amt);
+            document.getElementById("balance").innerText = balance;
+            document.getElementById("msg").innerText = "Amount deposited";
+            document.getElementById("amount").value = "";
+        }
+
+        function withdraw() {
+            var amt = document.getElementById("amount").value;
+
+            if (amt == "" || amt <= 0) {
+                document.getElementById("msg").innerText = "Enter valid amount";
+                return;
+            }
+
+            if (amt > balance) {
+                document.getElementById("msg").innerText = "Not enough balance";
+                return;
+            }
+
+            balance = balance - Number(amt);
+            document.getElementById("balance").innerText = balance;
+            document.getElementById("msg").innerText = "Amount withdrawn";
+            document.getElementById("amount").value = "";
+        }
+    </script>
+
+</body>
+</html>
